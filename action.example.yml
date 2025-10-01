@@ -1,0 +1,26 @@
+# Example workflow for using the multi-approvals-action
+# Place this in .github/workflows/ of your target repository
+
+name: Multi-Approvals Check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  pull_request_review:
+    types: [submitted, dismissed]
+
+jobs:
+  check-approvals:
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.draft == false
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          
+             - name: Check approval requirements
+               uses: markolson/multi-approvals-action@v1
+               with:
+                 codeapprovers-path: 'CODEAPPROVERS.example'

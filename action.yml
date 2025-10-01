@@ -1,0 +1,22 @@
+name: 'Multi-Approvals Check'
+description: 'Check PR approval requirements based on CODEAPPROVERS file'
+author: 'Mark Olson'
+branding:
+  icon: 'check-circle'
+  color: 'green'
+
+inputs:
+  codeapprovers-path:
+    description: 'Path to CODEAPPROVERS file (default: CODEAPPROVERS)'
+    required: false
+    default: 'CODEAPPROVERS'
+
+outputs:
+  status:
+    description: 'Approval status (approved/blocked)'
+  requirements:
+    description: 'Unmet requirements details'
+
+runs:
+  using: 'node20'
+  main: 'scripts/check-approvals.js'

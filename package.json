@@ -1,0 +1,17 @@
+{
+	"name": "multi-approvals-action",
+	"version": "1.0.0",
+	"description": "GitHub Action for multi-approval requirements based on CODEAPPROVERS file",
+	"main": "scripts/check-approvals.js",
+	"scripts": {
+		"test": "node scripts/test-approvals.js",
+		"format": "npx @biomejs/biome@2.2.4 format --write ."
+	},
+	"dependencies": {
+		"@octokit/rest": "^20.0.2",
+		"minimatch": "^9.0.3"
+	},
+	"engines": {
+		"node": ">=18.0.0"
+	}
+}

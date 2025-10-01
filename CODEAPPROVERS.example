@@ -1,0 +1,32 @@
+# Multi-Approvals Configuration Example
+# Copy this file to CODEAPPROVERS in your repository root
+
+# Default approvers for all files
+*       @project-admin
+
+# Source code files
+*.js    @frontend-team=2
+*.css   @frontend-team @design=2
+
+# Backend files
+*.py    @backend-team=2
+*.java  @backend-team=2
+*.go    @backend-team=2
+*.rb    @backend-team=2
+
+# Database files
+*.sql   @database-team=2
+/migrations/ @database-team=2
+
+# Documentation
+*.md    @docs-team @team-lead
+/docs/  @docs-team=1
+
+# Tests
+/test/  @qa-team=1
+*_test.* @qa-team=1
+*_spec.* @qa-team=1
+
+# Infrastructure
+/terraform/ @devops-team=2
+/docker/ @devops-team=1
